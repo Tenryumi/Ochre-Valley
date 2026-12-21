@@ -156,6 +156,12 @@
 	if(pries_remaining <= 0)
 		take_damage(10, BRUTE, "blunt")
 
+// OV ADD START - Breakin rules enforcement element
+/obj/item/prybar/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/element/breakin_rules_enforcement)
+// OV AD END
+
 /obj/item/prybar/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Left-click a closed window to attempt to open it.")

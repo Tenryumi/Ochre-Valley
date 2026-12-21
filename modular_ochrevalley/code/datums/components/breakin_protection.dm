@@ -7,7 +7,7 @@
 
 /datum/component/breakin_protection/Initialize(breakin_prevented_message, examine_message)
 	. = ..()
-	if(!istype(parent, /obj/structure/mineral_door))
+	if(!istype(parent, /obj/structure/mineral_door) && !istype(parent, /obj/structure/roguewindow))
 		return ELEMENT_INCOMPATIBLE
 	src.breakin_prevented_message = breakin_prevented_message
 	src.examine_message = examine_message
